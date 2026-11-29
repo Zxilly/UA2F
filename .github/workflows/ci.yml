@@ -35,6 +35,8 @@ jobs:
         run: |
           git clone https://github.com/openwrt/libubox.git
           cd libubox
+          # Pin before the upstream pkg-config install regression.
+          git checkout --detach a396f38a8568a1d670c240465cd8d24fdfdf6463
           mkdir build
           cd build
           cmake .. -DBUILD_LUA=OFF -DBUILD_EXAMPLES=OFF
